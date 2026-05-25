@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Salom</h1>
+
+{{ news }}
+
+{% for new in news %}
+<p>{{ new.id }}</p>
+<p>{{ new.title }}</p>
+<p>{{ new.content }}</p>
+<p>{{ new.created_at }}</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Амир Темур</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Montserrat',sans-serif;
+    }
+
+    body{
+      background:#050816;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    .hero{
+      height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.85)),
+      url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?q=80&w=1800&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:20px;
+      position:relative;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:500px;
+      height:500px;
+      background:#facc15;
+      filter:blur(200px);
+      opacity:.15;
+      border-radius:50%;
+      top:-100px;
+      right:-100px;
+    }
+
+    .content{
+      max-width:900px;
+      z-index:2;
+      animation:show 1.4s ease;
+    }
+
+    .content h1{
+      font-size:95px;
+      font-weight:900;
+      color:#facc15;
+      letter-spacing:5px;
+      margin-bottom:20px;
+      text-shadow:0 0 40px rgba(250,204,21,.45);
+    }
+
+    .content p{
+      font-size:22px;
+      line-height:1.9;
+      color:#dbe4ff;
+      margin-bottom:40px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:16px 42px;
+      border-radius:60px;
+      text-decoration:none;
+      background:#facc15;
+      color:black;
+      font-weight:700;
+      transition:.4s;
+      box-shadow:0 0 25px rgba(250,204,21,.45);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.05);
+      background:white;
+      box-shadow:0 0 40px rgba(255,255,255,.4);
+    }
+
+    .section{
+      padding:110px 10%;
+    }
+
+    .title{
+      text-align:center;
+      font-size:50px;
+      margin-bottom:70px;
+      color:#facc15;
+      font-weight:800;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:35px;
+    }
+
+    .card{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:25px;
+      padding:40px 30px;
+      backdrop-filter:blur(12px);
+      transition:.45s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:'';
+      position:absolute;
+      width:180px;
+      height:180px;
+      background:#facc15;
+      opacity:.1;
+      border-radius:50%;
+      top:-70px;
+      right:-70px;
+    }
+
+    .card:hover{
+      transform:translateY(-12px);
+      border-color:#facc15;
+      box-shadow:0 15px 40px rgba(250,204,21,.2);
+    }
+
+    .card h3{
+      font-size:26px;
+      margin-bottom:18px;
+      color:#facc15;
+      position:relative;
+      z-index:2;
+    }
+
+    .card p{
+      color:#d1d5db;
+      line-height:1.8;
+      position:relative;
+      z-index:2;
+    }
+
+    .quote{
+      padding:100px 20px;
+      background:linear-gradient(135deg,#facc15,#eab308);
+      text-align:center;
+      color:black;
+    }
+
+    .quote h2{
+      font-size:42px;
+      font-weight:900;
+      line-height:1.6;
+    }
+
+    footer{
+      padding:35px;
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,.08);
+      color:#8b95a7;
+      background:#02040d;
+    }
+
+    @keyframes show{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:768px){
+
+      .content h1{
+        font-size:56px;
+      }
+
+      .content p{
+        font-size:18px;
+      }
+
+      .title{
+        font-size:36px;
+      }
+
+      .quote h2{
+        font-size:28px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+
+    <div class="content">
+
+      <h1>ТЕМУР</h1>
+
+      <p>
+        Великий полководец, легендарный правитель и создатель
+        одной из самых могущественных империй в истории.
+        Его сила, стратегия и мудрость навсегда остались в мировой истории.
+      </p>
+
+      <a href="#about" class="btn">Узнать больше</a>
+
+    </div>
+
+  </section>
+
+  <section class="section" id="about">
+
+    <h2 class="title">Легенда Истории</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>⚔ Великий Полководец</h3>
+
+        <p>
+           Темур прославился как один из самых сильных
+          стратегов своего времени, покорив огромные территории.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🏛 Архитектура</h3>
+
+        <p>
+          Именно при Темуре Самарканд стал символом величия,
+          культуры и невероятной архитектуры Востока.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>📜 Наследие</h3>
+
+        <p>
+          Его имя и сегодня ассоциируется с силой,
+          дисциплиной и справедливым управлением государством.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="quote">
+
+    <h2>
+      «Сила — в справедливости»
+    </h2>
+
+  </section>
+
+  <footer>
+    © 2026 | Modern  Temur Website
+  </footer>
+
+</body>
+</html>
