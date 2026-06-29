@@ -81,3 +81,47 @@ def create_news(request):
     else:
         return render(request,'page/News.html')
 
+
+def get_home(request):
+    return render(request,'page/home.html')
+
+
+
+def get_new(request,pk=None):
+    new=News.objects.get(pk=pk)
+    context= {
+        'new':new
+    }
+    return render(request,'page/detail.html',context)
+
+
+def get_update(request,pk):
+    new = News.objects.get(pk=pk)
+    if request.method=='POST':
+        title=request.POST.get('title',new.title)
+        content=request.POST.get('content',new.content)
+        if title and content:
+            new.title=title
+            new.content=content
+            new.save()
+            return redirect('list')
+    else:
+        return render(request,'page/update.html',{'new':new})
+
+
+def delete_new(request,pk):
+    new=News.objects.get(pk=pk)
+    if request.method=='POST':
+        new.delete()
+        return redirect('list')
+    else:
+        return render(request,'page/delete.html',{'new':new})
+
+
+def get_id_news(request):
+    news=News.objects.filter(id__gte=5).order_by('id')
+    context = {
+        'news': news
+    }
+    return render(request,'page/list.html',context)
+

@@ -37,7 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'page',
+    'page','accounts',
 ]
 
 MIDDLEWARE = [
@@ -76,11 +76,11 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-'NAME': 'unicon',
-'USER':"postgres",
-'PASSWORD':"Amaar",
-'HOST':"127.0.0.1",
-'PORT':"5432",
+        'NAME': 'CustomUser',
+        'USER':"postgres",
+        'PASSWORD':"Amaar",
+        'HOST':"127.0.0.1",
+        'PORT':"5432",
 
 
     }
@@ -122,3 +122,5 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+AUTH_USER_MODEL='accounts.CustomUSer'

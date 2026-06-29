@@ -13,4 +13,12 @@ class News(models.Model):
     def __str__(self):
         return f"{self.title}         id:{self.id}        time:{self.created_at}"
 
-     
+
+class Course(models.Model):
+    title=models.CharField(max_length=300)
+    price=models.IntegerField()
+
+class Group(models.Model):
+    course_id=models.ForeignKey(Course,on_delete=models.CASCADE)
+    title=models.CharField(max_length=300)
+    student_count=models.IntegerField()
